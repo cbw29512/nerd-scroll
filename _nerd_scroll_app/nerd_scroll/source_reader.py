@@ -21,7 +21,9 @@ def load_source_lines(path: Path, settings: SourceSettings) -> list[str]:
             lines = [line for line in lines if line.strip()]
 
         if not lines:
-            raise ValueError(f"Selected file is empty: {path}")
+            logger.warning(f"Selected file is empty: {path}")
+            # Return a single empty line to avoid completely empty output
+            return [""]
 
         return lines
     except Exception:
